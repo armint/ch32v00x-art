@@ -22,12 +22,14 @@ The **CH32V00x-ArT** library provides reusable components that bridge the **libA
 
 The names agree with [libart-stm32](https://github.com/armint/libart-stm32) where possible. A class that does the same job has the same name. A class that does a different job has a different name.
 
-`DebugSerial`, `BasicDebugSerial` and `Serial` use USART1 at 115200 baud, without AFIO remap. The pins come from `Usart1Pins.h`: TX PD5 and RX PD6 on CH32V00X, TX PA9 and RX PA10 on CH32V20X and CH32V30X.
+`DebugSerial`, `BasicDebugSerial` and `Serial` use USART1 at 115200 baud. The pins come from `Usart1Pins.h`: TX PD5 and RX PD6 on CH32V00X, TX PA9 and RX PA10 on CH32V20X and CH32V30X.
+
+On CH32V00X, `useUsart1PinsPC0PC1()` moves USART1 to TX PC0 and RX PC1 with the AFIO remap. This frees PD5 and PD6. Call it before `initialize()`. Your code must turn on the port C clock.
 
 ## Dependencies
 
 - **art-core**: Provides the base `Readable` and `Writable` interfaces and the `RingBuffer` for the serial buffers.
-- **ch32v00x-system**: Provides peripheral access to USART and GPIO. Use a version that has `hw::GpioPin` and `getUptimeTicks()`, from commit [`5518c8c`](https://github.com/armint/ch32v00x-system/commit/5518c8ce1aba91a1280c69cf0d3bd8fdd686e6f5) on `main` (PR #1).
+- **ch32v00x-system**: Provides peripheral access to USART and GPIO. Use a version that has `hw::GpioPin`, `getUptimeTicks()` and, on CH32V00X, `hw::Afio`: commit [`76ee53c`](https://github.com/armint/ch32v00x-system/commit/76ee53cf07cbf2f67c5b0a307b07d6ef1e64312d) on `main` (PR #57) or later.
 
 ## Timestamps
 
